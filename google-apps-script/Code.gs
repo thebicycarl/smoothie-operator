@@ -15,6 +15,13 @@
  * 2. Deploy → New deployment → Web app
  *    Execute as: Me · Who has access: Anyone
  * 3. Copy the /exec URL into GOOGLE_SHEETS_WEBHOOK_URL
+ *
+ * Flavour votes use the same /exec URL with { action: "vote", flavourId }.
+ * They append to a tab named Votes (created on the first vote if missing):
+ * Timestamp | Flavour id | Flavour name
+ * Orders stay on the active sheet. Voting on /store stays dark until this
+ * file is redeployed (Deploy → Manage deployments → Edit → New version).
+ * Allowed ids must match lib/coming-flavors.ts. No new env var.
  */
 
 var SECRET = ""; // optional — must match GOOGLE_SHEETS_WEBHOOK_SECRET
@@ -33,6 +40,12 @@ var SHIPPING_CENTS = 1450;
 var FREE_SHIPPING_CENTS = 10000;
 var FLAVOUR = "Black Forest Powerhouse";
 var REPEAT_ORDER_OPTIONS = ["One-time order", "Every 2 weeks", "Every 4 weeks"];
+var VOTE_FLAVOURS = {
+  "ultimate-green-fuel": "Ultimate Green Fuel",
+  "pb-j-antioxidant-bomb": "PB & J Antioxidant Bomb",
+  "salted-caramel-energiser": "Salted Caramel Energiser",
+  "sunrise-flame": "Sunrise Flame",
+};
 
 function doPost(e) {
   try {
@@ -40,6 +53,10 @@ function doPost(e) {
 
     if (SECRET && data.secret !== SECRET) {
       return jsonResponse({ ok: false, error: "unauthorized" });
+    }
+
+    if (data.action === "vote") {
+      return recordVote(data);
     }
 
     var name = String(data.name || "").trim();
@@ -124,6 +141,24 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
   }
+}
+
+function recordVote(data) {
+  var flavourId = String(data.flavourId || "").trim();
+  var flavourName = VOTE_FLAVOURS[flavourId];
+  if (!flavourName) {
+    return jsonResponse({ ok: false, error: "invalid flavour" });
+  }
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Votes");
+  if (!sheet) {
+    sheet = ss.insertSheet("Votes");
+    sheet.appendRow(["Timestamp", "Flavour id", "Flavour name"]);
+  }
+
+  sheet.appendRow([new Date(), flavourId, flavourName]);
+  return jsonResponse({ ok: true });
 }
 
 function quoteOrder(stackName, collagenOn, packs, suburb, address) {

@@ -76,6 +76,16 @@ export const BENEFITS = [
 
 export const BENEFIT_NOTE = `Provisional figures. Per serve as sold: ${ATHLETE_MARKETING_PROTEIN_GRAMS} g protein, ${CREATINE_GRAMS} g creatine and ${ATHLETE_ENERGY_CAL} Cal. The panel below lists 31.2 g protein, 10.8 g fibre and ${ATHLETE_ENERGY_LABEL}.`;
 
+export const PACKAGING = {
+  title: "Packaging",
+  lead: "Each serve is two pouches: a frozen fruit and veg pouch, and a dry powders and seeds pouch.",
+  facts: [
+    "Paper-based washi tape.",
+    "Mono-material soft-plastic pouches, recyclable through suitable soft-plastics collection where accepted.",
+    "We're continuously improving our environmental impact.",
+  ],
+} as const;
+
 export const HOW_TO = {
   title: "Two pouches. Thirty seconds.",
   foot: "One serve per day is the one-day quantity.",

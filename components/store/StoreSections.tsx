@@ -12,6 +12,7 @@ import {
   Truck,
   type LucideIcon,
 } from "lucide-react";
+import FlavourVote from "@/components/store/FlavourVote";
 import RichText from "@/components/store/RichText";
 import {
   ADD_PACK_CTA,
@@ -21,6 +22,7 @@ import {
   FSSF_DIRECTIONS,
   frozenPouchLines,
   HOW_TO,
+  PACKAGING,
   INGREDIENTS,
   NUTRITION_PANEL,
   OPTIONAL_COLLAGEN_LINE,
@@ -236,6 +238,27 @@ export default function StoreSections({
         </section>
 
         {children}
+
+        <section id="packaging" className="px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-terracotta-dark sm:text-5xl">
+              {PACKAGING.title}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink/75">{PACKAGING.lead}</p>
+            <ul className="mt-6 space-y-3">
+              {PACKAGING.facts.map((fact) => (
+                <li
+                  key={fact}
+                  className="rounded-2xl border border-brown/15 bg-cream-card px-4 py-3 text-sm leading-relaxed text-ink/80"
+                >
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <FlavourVote />
 
         <section className="bg-cream-deep px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">

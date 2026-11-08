@@ -1,5 +1,12 @@
 "use server";
 
+import { cookies, headers } from "next/headers";
+import { isComingFlavorId } from "@/lib/coming-flavors";
+import {
+  VOTE_COOKIE,
+  recordFlavourVote,
+  voteRateLimited,
+} from "@/lib/flavour-vote";
 import {
   PACK_MAX,
   PACK_MIN,
@@ -14,6 +21,12 @@ import {
 export type OrderState = {
   success: boolean;
   error?: string;
+};
+
+export type VoteState = {
+  success: boolean;
+  error?: string;
+  flavourId?: string;
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -152,4 +165,37 @@ export async function submitOrder(
       error: "Something went wrong. Please try again.",
     };
   }
+}
+
+export async function submitFlavourVote(
+  _prevState: VoteState,
+  formData: FormData
+): Promise<VoteState> {
+  const flavourId = String(formData.get("flavourId") ?? "").trim();
+  const alreadyVoted = Boolean(cookies().get(VOTE_COOKIE)?.value);
+  const forwarded = headers().get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = forwarded || headers().get("x-real-ip") || "local";
+  const countAttempt = isComingFlavorId(flavourId) && !alreadyVoted;
+
+  const result = await recordFlavourVote({
+    flavourId,
+    alreadyVoted,
+    webhookUrl: process.env.GOOGLE_SHEETS_WEBHOOK_URL,
+    secret: process.env.GOOGLE_SHEETS_WEBHOOK_SECRET ?? "",
+    rateLimited: countAttempt ? voteRateLimited(ip) : false,
+  });
+
+  if (!result.ok) {
+    return { success: false, error: result.error };
+  }
+
+  cookies().set(VOTE_COOKIE, result.flavourId, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 400,
+  });
+
+  return { success: true, flavourId: result.flavourId };
 }
