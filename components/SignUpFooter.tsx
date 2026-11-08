@@ -8,12 +8,14 @@ import {
   COLLAGEN_GRAMS,
   formatAud,
   freeShippingNudge,
-  packServesLabel,
   REPEAT_ORDER_OPTIONS,
-  SERVES_PER_PACK,
   SHIPPING_RULE_LABEL,
 } from "@/lib/order";
-import { MILK_ML, nutritionForStack } from "@/lib/nutrition";
+import {
+  ATHLETE_ENERGY_LABEL,
+  MILK_ML,
+  nutritionForStack,
+} from "@/lib/nutrition";
 
 const initialState: OrderState = { success: false };
 
@@ -61,16 +63,12 @@ function OrderSummary() {
             </dd>
           </div>
           <div className="mt-2 flex items-center justify-between gap-4">
-            <dt className="text-cream/80">
-              Packs
-            </dt>
-            <dd className="font-semibold tabular-nums">
-              {packServesLabel(quote.packs)}
-            </dd>
+            <dt className="text-cream/80">Serves</dt>
+            <dd className="font-semibold tabular-nums">{quote.serves}</dd>
           </div>
           <p className="mt-3 text-[11px] leading-relaxed text-cream/65">
-            {nutrition.pouchLabel} protein per serve, {nutrition.withMilkLabel}{" "}
-            with {MILK_ML} ml full cream milk.
+            {nutrition.pouchLabel} protein per serve. Energy {ATHLETE_ENERGY_LABEL}.{" "}
+            {nutrition.withMilkLabel} with {MILK_ML} ml full cream milk.
           </p>
         </div>
 
@@ -85,7 +83,7 @@ function OrderSummary() {
       <dl className="mt-4 space-y-1.5 border-t border-cream/20 pt-4 text-sm">
         <div className="flex items-center justify-between gap-4">
           <dt className="text-cream/80">
-            Packs ({formatAud(quote.pricePerServeCents)}/serve × {quote.serves})
+            Serves ({formatAud(quote.pricePerServeCents)}/serve × {quote.serves})
           </dt>
           <dd className="font-semibold tabular-nums">
             {formatAud(quote.subtotalCents)}
@@ -289,8 +287,7 @@ export default function SignUpFooter() {
             Ready to order?
           </h2>
           <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-cream/85">
-            Check the stack, the packs of {SERVES_PER_PACK} serves, and where it
-            is going. This
+            Check the stack, the serves, and where it is going. This
             pilot order does not take payment. We will confirm delivery with
             you.
           </p>

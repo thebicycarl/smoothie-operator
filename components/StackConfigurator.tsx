@@ -11,14 +11,16 @@ import {
   formatAud,
   freeShippingNudge,
   PACK_MAX,
-  packServesLabel,
   SERVES_PER_PACK,
   shippingOfferCopy,
   SHIPPING_RULE_LABEL,
 } from "@/lib/order";
 import {
   ATHLETE_CREATINE_NOTE,
+  ATHLETE_ENERGY_CAL,
+  ATHLETE_ENERGY_LABEL,
   ATHLETE_NUTRITION,
+  ATHLETE_STATS_LINE,
   CREATINE_LABEL,
   NUTRITION,
   WPI_LABEL,
@@ -35,8 +37,8 @@ function AthletePanel() {
         <span className="text-base font-semibold text-ink/60"> / serve</span>
       </p>
       <p className="mt-1 text-sm text-ink/60">
-        {formatAud(ATHLETE_STACK.priceCents * SERVES_PER_PACK)} ·{" "}
-        {packServesLabel(1).toLowerCase()}
+        {formatAud(ATHLETE_STACK.priceCents * SERVES_PER_PACK)} per pack of{" "}
+        {SERVES_PER_PACK}
       </p>
       <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-ink/80">
         <li>
@@ -47,6 +49,12 @@ function AthletePanel() {
         </li>
         <li>Black Forest Powerhouse base in every serve</li>
       </ul>
+      <p className="mt-4 text-sm font-semibold tracking-wide text-terracotta-dark">
+        {ATHLETE_STATS_LINE}
+      </p>
+      <p className="mt-1 text-xs leading-relaxed text-ink/60">
+        Energy {ATHLETE_ENERGY_LABEL} per serve.
+      </p>
       <p className="mt-4 text-sm font-semibold leading-relaxed text-terracotta-dark">
         {ATHLETE_NUTRITION.pouchLabel} protein per serve, and{" "}
         {ATHLETE_NUTRITION.withMilkLabel} with {NUTRITION.milkMl} ml full cream
@@ -80,7 +88,7 @@ export default function StackConfigurator() {
         <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-ink/70">
           The only stack in this pilot. {ATHLETE_STACK.wpiGrams}g chocolate whey
           protein isolate and {CREATINE_GRAMS}g creatine monohydrate on the
-          Black Forest base. Sold in packs of {SERVES_PER_PACK} serves only.
+          Black Forest base. Sold in packs of {SERVES_PER_PACK} only.
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-ink/60">
           {NUTRITION.milkAssumption}
@@ -125,18 +133,17 @@ export default function StackConfigurator() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 className="font-display text-xl font-semibold text-terracotta-dark">
-                {packServesLabel(1)}
+                Serves
               </h3>
               <p className="mt-1 text-sm text-ink/70">
-                {quote.packs} {quote.packs === 1 ? "pack" : "packs"} ·{" "}
-                {quote.serves} serves · {formatAud(quote.pricePerServeCents)} per
-                serve
+                {formatAud(quote.pricePerServeCents)} per serve · packs of{" "}
+                {SERVES_PER_PACK} ({formatAud(quote.packPriceCents)})
               </p>
             </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                aria-label="Fewer packs"
+                aria-label={`Remove ${SERVES_PER_PACK} serves`}
                 onClick={config.decrementPacks}
                 disabled={!config.canDecrementPacks}
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border-2 border-terracotta-dark/30 bg-cream text-terracotta-dark transition duration-300 ease-in-out hover:border-terracotta-dark disabled:opacity-40"
@@ -144,11 +151,11 @@ export default function StackConfigurator() {
                 <Minus className="h-4 w-4" />
               </button>
               <span className="min-w-[40px] text-center font-display text-2xl font-semibold tabular-nums text-terracotta-dark">
-                {quote.packs}
+                {quote.serves}
               </span>
               <button
                 type="button"
-                aria-label="More packs"
+                aria-label={`Add ${SERVES_PER_PACK} serves`}
                 onClick={config.incrementPacks}
                 disabled={!config.canIncrementPacks}
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border-2 border-terracotta-dark/30 bg-cream text-terracotta-dark transition duration-300 ease-in-out hover:border-terracotta-dark disabled:opacity-40"
@@ -159,7 +166,8 @@ export default function StackConfigurator() {
           </div>
           {!config.canIncrementPacks && (
             <p className="mt-3 text-xs text-ink/60">
-              {PACK_MAX} packs is the most one pilot order can include.
+              {PACK_MAX * SERVES_PER_PACK} serves is the most one pilot order
+              can include.
             </p>
           )}
         </div>
@@ -178,12 +186,12 @@ export default function StackConfigurator() {
               {quote.flavourName} · {quote.stack.name}
             </span>
             <span className="text-sm tabular-nums text-cream/80">
-              {packServesLabel(quote.packs)}
+              {quote.serves} serves
             </span>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-cream/75">
             {quote.wpiGrams}g chocolate WPI · {quote.creatineGrams}g creatine
-            monohydrate
+            monohydrate · {ATHLETE_ENERGY_CAL} Cal per serve
             {quote.collagen
               ? ` · +${COLLAGEN_GRAMS}g collagen`
               : " · no collagen"}

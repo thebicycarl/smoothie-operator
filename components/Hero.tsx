@@ -5,6 +5,7 @@ import {
   formatAud,
   SERVES_PER_PACK,
 } from "@/lib/order";
+import { ATHLETE_STATS_LINE } from "@/lib/nutrition";
 
 export default function Hero() {
   return (
@@ -44,8 +45,11 @@ export default function Hero() {
               Athlete stack: {formatAud(ATHLETE_STACK.priceCents)} per serve,{" "}
               {ATHLETE_STACK.wpiGrams}g chocolate whey protein isolate, and{" "}
               {CREATINE_GRAMS}g creatine monohydrate. Packs of {SERVES_PER_PACK}{" "}
-              serves.
-              Rip, pour, blend.
+              serves ({formatAud(ATHLETE_STACK.priceCents * SERVES_PER_PACK)}).
+              Each serve is two pouches. Tip both and blend.
+            </p>
+            <p className="mt-4 text-sm font-semibold tracking-wide text-terracotta-dark">
+              {ATHLETE_STATS_LINE}
             </p>
 
             <div className="mt-7 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row md:items-start">
@@ -71,7 +75,7 @@ export default function Hero() {
               src="/images/product-hero2.png"
               width={400}
               height={400}
-              alt="Smoothie Operator packet"
+              alt="Smoothie Operator Black Forest Powerhouse"
               priority
               className="relative z-10 w-[280px] drop-shadow-2xl sm:w-[400px]"
               style={{ width: "auto", height: "auto" }}

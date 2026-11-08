@@ -7,6 +7,8 @@ import {
 } from "@/lib/order";
 import {
   ALLERGEN_NOTE,
+  ATHLETE_ENERGY_LABEL,
+  ATHLETE_STATS_LINE,
   METHODOLOGY_PARAGRAPHS,
   NUTRITION,
   SHARED_RECIPE,
@@ -15,12 +17,12 @@ import {
 
 function RecipeColumn({
   title,
-  chamber,
+  pouch,
 }: {
   title: string;
-  chamber: "frozen" | "dry";
+  pouch: "frozen" | "powder";
 }) {
-  const lines = SHARED_RECIPE.filter((line) => line.chamber === chamber);
+  const lines = SHARED_RECIPE.filter((line) => line.pouch === pouch);
 
   return (
     <div>
@@ -53,7 +55,7 @@ export default function FlavorMenu() {
         <article className="mt-10 rounded-3xl border border-brown/15 bg-cream-card p-6 sm:p-8">
           <span className="inline-block rounded-full bg-amber/25 px-2.5 py-1 text-xs font-bold text-terracotta-dark">
             On sale · {formatAud(ATHLETE_STACK.priceCents)}/serve · packs of{" "}
-            {SERVES_PER_PACK} serves
+            {SERVES_PER_PACK} · {formatAud(ATHLETE_STACK.priceCents * SERVES_PER_PACK)}
           </span>
           <h3 className="mt-4 font-display text-3xl font-semibold text-terracotta-dark">
             {AVAILABLE_FLAVOR.name}
@@ -65,12 +67,20 @@ export default function FlavorMenu() {
           </p>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <RecipeColumn title="Frozen pouch" chamber="frozen" />
-            <RecipeColumn title="Powder pouch" chamber="dry" />
+            <RecipeColumn title="Frozen pouch" pouch="frozen" />
+            <RecipeColumn title="Powder pouch" pouch="powder" />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-ink/70">
-            {WHEY_COMPOSITION_NOTE} Each serve adds {ATHLETE_STACK.wpiGrams}g of
-            that whey and {CREATINE_GRAMS}g creatine monohydrate.
+            {WHEY_COMPOSITION_NOTE} Each serve is two pouches and adds{" "}
+            {ATHLETE_STACK.wpiGrams}g of that whey and {CREATINE_GRAMS}g creatine
+            monohydrate to the powder pouch.
+          </p>
+
+          <p className="mt-6 text-sm font-semibold tracking-wide text-terracotta-dark">
+            {ATHLETE_STATS_LINE}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-ink/60">
+            Energy {ATHLETE_ENERGY_LABEL} per serve.
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">

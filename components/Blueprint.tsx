@@ -7,7 +7,7 @@ import {
   formatAud,
   SERVES_PER_PACK,
 } from "@/lib/order";
-import { MILK_ML } from "@/lib/nutrition";
+import { ATHLETE_STATS_LINE, MILK_ML } from "@/lib/nutrition";
 
 type Step = {
   number: string;
@@ -21,19 +21,19 @@ const steps: Step[] = [
     number: "1",
     icon: Leaf,
     title: "The Athlete stack",
-    body: `Black Forest Powerhouse with ${ATHLETE_STACK.wpiGrams}g of chocolate whey protein isolate and ${CREATINE_GRAMS}g of creatine monohydrate.`,
+    body: `Black Forest Powerhouse with ${ATHLETE_STACK.wpiGrams}g of chocolate whey protein isolate and ${CREATINE_GRAMS}g of creatine monohydrate. ${ATHLETE_STATS_LINE}.`,
   },
   {
     number: "2",
     icon: Package,
-    title: `Pack of ${SERVES_PER_PACK} serves`,
-    body: `Each pack is ${SERVES_PER_PACK} serves. Order one pack or more. Collagen peptides are optional: +${COLLAGEN_GRAMS}g and +${formatAud(COLLAGEN_CENTS_PER_SERVE)} per serve.`,
+    title: `Packs of ${SERVES_PER_PACK} serves`,
+    body: `Each pack is ${SERVES_PER_PACK} serves (${formatAud(ATHLETE_STACK.priceCents * SERVES_PER_PACK)}). Choose how many serves you want. Collagen peptides are optional: +${COLLAGEN_GRAMS}g and +${formatAud(COLLAGEN_CENTS_PER_SERVE)} per serve.`,
   },
   {
     number: "3",
     icon: Timer,
     title: "Blend in 30 seconds",
-    body: `Open the frozen fruit and greens pouch and the powder pouch, tip both pouches into a blender, add about ${MILK_ML} ml of milk or the fluid you like, and blend.`,
+    body: `Each serve is two pouches. Tip both pouches into a blender — the frozen fruit and veg, and the powder — add about ${MILK_ML} ml of milk or another fluid, and blend.`,
   },
 ];
 

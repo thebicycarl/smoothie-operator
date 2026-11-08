@@ -9,6 +9,9 @@ import {
   SERVES_PER_PACK,
 } from "@/lib/order";
 import {
+  ATHLETE_ENERGY_CAL,
+  ATHLETE_ENERGY_LABEL,
+  ATHLETE_MARKETING_PROTEIN_GRAMS,
   CREATINE_LABEL,
   MILK_ML,
   SHARED_RECIPE,
@@ -25,7 +28,7 @@ import {
 export const STORE_EYEBROW = "Athlete stack · Black Forest Powerhouse";
 export const STORE_H1 = "Easy nutrition, café flavour.";
 export const STORE_SUBHEAD =
-  "Two pouches. One serve. Real cherries & blueberries, greens and seeds — plus 25 g chocolate whey and 3 g creatine. Rip, pour, blend. Ready in 30 seconds.";
+  "Two pouches. One serve. A frozen fruit and veg pouch, and a dry powders and seeds pouch — cherries, blueberries, greens and seeds, plus 25 g chocolate whey and 3 g creatine. Rip, pour, blend. Ready in 30 seconds.";
 
 export const STORE_PRICE_LINE = `${formatAud(ATHLETE_STACK.priceCents)} / serve · Packs of ${SERVES_PER_PACK} serves · ${formatAud(ATHLETE_STACK.priceCents * SERVES_PER_PACK)}`;
 
@@ -42,9 +45,9 @@ export const STORE_MICRO = [
 export const STORE_TOP_BAR = `Cold-chain delivery · Packs of ${SERVES_PER_PACK} serves · Free shipping over ${formatAud(FREE_SHIPPING_THRESHOLD_CENTS)}`;
 
 export const PUNCH = [
-  "31 g protein",
-  "3 g creatine",
-  "282 Cal",
+  `${ATHLETE_MARKETING_PROTEIN_GRAMS} g protein`,
+  `${CREATINE_GRAMS} g creatine`,
+  `${ATHLETE_ENERGY_CAL} Cal`,
   "Blend both pouches in 30 seconds",
 ] as const;
 
@@ -62,17 +65,16 @@ export const BENEFITS = [
   {
     id: "whole",
     title: "Whole foods first",
-    body: "Cherries, blueberries, spinach, cacao, hemp & flax",
+    body: "Cherries, blueberries, spinach, cacao, hemp & flaxseed",
   },
   {
     id: "blend",
     title: "30-second blend",
-    body: "Frozen pouch + powder pouch → blender → done",
+    body: "Frozen fruit and veg pouch + dry powders and seeds pouch → blender → done",
   },
 ] as const;
 
-export const BENEFIT_NOTE =
-  "Provisional figures. Per serve as sold: 31 g protein, 3 g creatine and 282 Cal. The panel below lists 31.2 g protein, 10.8 g fibre and 1180 kJ (282 Cal).";
+export const BENEFIT_NOTE = `Provisional figures. Per serve as sold: ${ATHLETE_MARKETING_PROTEIN_GRAMS} g protein, ${CREATINE_GRAMS} g creatine and ${ATHLETE_ENERGY_CAL} Cal. The panel below lists 31.2 g protein, 10.8 g fibre and ${ATHLETE_ENERGY_LABEL}.`;
 
 export const HOW_TO = {
   title: "Two pouches. Thirty seconds.",
@@ -82,7 +84,7 @@ export const HOW_TO = {
       id: "rip",
       step: "1",
       title: "Rip",
-      body: "Open the frozen fruit & greens pouch and the powder pouch.",
+      body: "Open the frozen fruit and veg pouch and the dry powders and seeds pouch.",
     },
     {
       id: "pour",
@@ -103,7 +105,7 @@ export const STORY = [
   {
     id: "different",
     title: "Built different: café flavour, training macros",
-    body: "Most “healthy” smoothies are either a juice bar treat or a chalky shake. Black Forest Powerhouse is built as a **formulated supplementary sports food**: whole-food fruit and greens in the frozen pouch, Athlete powder stack in the powder pouch. About **31 g protein**, **3 g creatine** and **282 Cal** per serve as sold — café flavour without the café queue.",
+    body: `Most “healthy” smoothies are either a juice bar treat or a chalky shake. Black Forest Powerhouse is built as a **formulated supplementary sports food**: whole-food fruit and veg in the frozen pouch, dry powders and seeds in the other pouch. About **${ATHLETE_MARKETING_PROTEIN_GRAMS} g protein**, **${CREATINE_GRAMS} g creatine** and **${ATHLETE_ENERGY_CAL} Cal** per serve as sold — café flavour without the café queue.`,
   },
   {
     id: "whole",
@@ -144,7 +146,7 @@ export const NUTRITION_PANEL = {
     "Figures are calculated from ingredient panels and reference data. Not a laboratory analysis of the finished pouches. Confirm before relying on pack claims.",
   milkLine: `Blended with ${MILK_ML} mL full cream milk ≈ 41 g protein (milk not included in the panel above).`,
   rows: [
-    { id: "energy", label: "Energy", value: "1180 kJ (282 Cal)" },
+    { id: "energy", label: "Energy", value: ATHLETE_ENERGY_LABEL },
     { id: "protein", label: "Protein", value: "31.2 g" },
     { id: "fat", label: "Fat, total", value: "6.2 g" },
     { id: "sat", label: "saturated", value: "1.2 g", sub: true },
@@ -186,7 +188,7 @@ function recipeLine(id: string): RecipeLine {
 export function frozenPouchLines(): PouchLine[] {
   return FROZEN_NAMES.map(({ id, name }) => {
     const line = recipeLine(id);
-    if (line.chamber !== "frozen") {
+    if (line.pouch !== "frozen") {
       throw new Error(`${id} is not in the frozen pouch`);
     }
     return { id, name, grams: line.grams };
@@ -196,8 +198,8 @@ export function frozenPouchLines(): PouchLine[] {
 export function powderPouchLines(): PouchLine[] {
   const shared = POWDER_SHARED_NAMES.map(({ id, name }) => {
     const line = recipeLine(id);
-    if (line.chamber !== "dry") {
-      throw new Error(`${id} is not in the powder pouch`);
+    if (line.pouch !== "powder") {
+      throw new Error(`${id} is not in the dry powders pouch`);
     }
     return { id, name, grams: line.grams };
   });
@@ -228,17 +230,17 @@ export const OPTIONAL_COLLAGEN_LINE: PouchLine = {
 export const INGREDIENTS = {
   heading: "Ingredients",
   intro:
-    "Each serve is two pouches: frozen fruit and greens in the frozen pouch, Athlete powders in the powder pouch. You combine them when you blend.",
-  frozenTitle: "Frozen fruit & greens pouch",
+    "Each serve is two separate black pouches. Frozen fruit and veg stay in the frozen pouch. Dry powders and seeds stay in the other. You combine them when you blend.",
+  frozenTitle: "Frozen fruit & veg pouch",
   frozenDeclaration: "Cherries, blueberries, baby spinach.",
-  powderTitle: "Powder pouch (Athlete)",
+  powderTitle: "Dry powders & seeds pouch",
   powderDeclaration:
     "Chocolate whey protein isolate (milk) [whey protein isolate, emulsifier (sunflower lecithin), flavouring (contains cocoa), sweetener (sucralose)], hemp seed protein powder, organic brown flaxseed meal, organic cacao powder, creatine monohydrate.",
   allergensLabel: "Allergens",
   allergens: "Contains milk. May contain gluten, wheat, soy, cashew.",
   caffeine:
     "Cacao contributes a small amount of naturally occurring caffeine (approx. 12 mg per serve, estimate).",
-  collagenNote: `Optional +${COLLAGEN_GRAMS} g collagen peptides in the powder pouch. Not included in the ${PROVISIONAL_SERVE_GRAMS} g serve or the panel above.`,
+  collagenNote: `Optional +${COLLAGEN_GRAMS} g collagen peptides in the dry powders and seeds pouch. Not included in the ${PROVISIONAL_SERVE_GRAMS} g serve or the panel above.`,
 } as const;
 
 export const FSSF_DIRECTIONS = `Blend both pouches with approx. ${MILK_ML} mL milk or fluid. 1 serve per day (one-day quantity). Contains ${CREATINE_GRAMS} g creatine per serve.`;
@@ -275,7 +277,7 @@ export const FAQ = [
   {
     id: "serve",
     q: "What’s in a serve?",
-    a: `Two pouches: one frozen fruit & greens, one Athlete powder. Blend both with ~${MILK_ML} mL milk or fluid.`,
+    a: `Two pouches: the frozen fruit and veg pouch, and the dry powders and seeds pouch. Blend both with ~${MILK_ML} mL milk or fluid.`,
   },
   {
     id: "protein",

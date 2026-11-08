@@ -53,6 +53,24 @@ const STEP_ICONS: Record<(typeof HOW_TO.steps)[number]["id"], LucideIcon> = {
   blend: Blender,
 };
 
+const STEP_PHOTOS: Record<
+  (typeof HOW_TO.steps)[number]["id"],
+  { src: string; alt: string }
+> = {
+  rip: {
+    src: "/images/usage-1.jpg",
+    alt: "Hands tipping frozen pitted cherry halves and blueberries from a black pouch into a blender, with a second open black pouch of cacao powder and seeds beside it",
+  },
+  pour: {
+    src: "/images/usage-2.jpg",
+    alt: "Hands pouring dry cacao powder and seeds from a black pouch into a blender of cherries, blueberries, spinach and milk, with the emptied produce pouch beside it",
+  },
+  blend: {
+    src: "/images/usage-3.jpg",
+    alt: "Glass of deep berry smoothie beside two banded black Smoothie Operator pouches with Black Forest Powerhouse and QR order labels",
+  },
+};
+
 function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`font-display font-semibold tracking-tight ${className}`}>
@@ -151,36 +169,53 @@ export default function StoreSections({
       </div>
 
       <main>
-        <section className="px-5 pb-12 pt-10 sm:px-8 sm:pt-14">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-            <div>
+        <section className="px-5 pb-2 pt-6 sm:px-8 sm:pt-8">
+          <div className="mx-auto grid max-w-6xl items-center gap-5 lg:grid-cols-2 lg:gap-10">
+            <div className="order-1 overflow-hidden rounded-3xl border border-brown/15 bg-cream-card lg:order-2">
+              <Image
+                src="/images/hero-desktop.jpg"
+                alt="Two black Smoothie Operator stand-up pouches banded together with a sage paper band, Black Forest Powerhouse name label and Order your next blend QR label, on a light oak counter beside cherries, blueberries and flaxseed"
+                width={1920}
+                height={1080}
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="hidden h-auto w-full object-cover lg:block"
+              />
+              <Image
+                src="/images/hero-mobile.jpg"
+                alt="Two banded black Smoothie Operator pouches with Black Forest Powerhouse and QR order labels on a wooden counter"
+                width={810}
+                height={1080}
+                priority
+                sizes="100vw"
+                className="h-auto max-h-[300px] w-full object-cover object-[center_30%] lg:hidden"
+              />
+            </div>
+
+            <div className="order-2 lg:order-1">
               <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
                 {STORE_EYEBROW}
               </p>
-              <h1 className="mt-4 font-display text-5xl font-semibold leading-[0.95] tracking-tight text-terracotta-dark sm:text-6xl">
+              <h1 className="mt-3 font-display text-4xl font-semibold leading-[0.95] tracking-tight text-terracotta-dark sm:text-6xl">
                 {STORE_H1}
               </h1>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-ink/75 sm:text-lg">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-ink/75">
                 {STORE_SUBHEAD}
               </p>
-              <p className="mt-6 font-display text-3xl font-semibold tabular-nums text-terracotta-dark">
+              <p className="mt-5 font-display text-2xl font-semibold tabular-nums text-terracotta-dark sm:text-3xl">
                 {STORE_PRICE_LINE}
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#order"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-terracotta px-6 text-base font-bold text-cream transition duration-300 ease-in-out hover:bg-terracotta-dark"
-                >
-                  {ADD_PACK_CTA}
-                </a>
-                <a
-                  href="#nutrition"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-2 border-terracotta-dark px-6 text-base font-bold text-terracotta-dark transition duration-300 ease-in-out hover:bg-terracotta-dark hover:text-cream"
-                >
-                  {SEE_NUTRITION_CTA}
-                </a>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {PUNCH.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full bg-terracotta-dark px-3 py-1.5 text-xs font-bold tracking-wide text-cream"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {STORE_MICRO.map((item) => (
                   <li
                     key={item}
@@ -190,36 +225,17 @@ export default function StoreSections({
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="relative">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(63,160,124,0.30)_0%,_transparent_70%)]" />
-              <Image
-                src="/images/product-hero2.png"
-                alt="Black Forest Powerhouse in the Smoothie Operator lineup"
-                width={1024}
-                height={500}
-                priority
-                className="relative z-10 h-auto w-full"
-              />
+              <a
+                href="#nutrition"
+                className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-terracotta-dark underline underline-offset-4"
+              >
+                {SEE_NUTRITION_CTA}
+              </a>
             </div>
           </div>
         </section>
 
-        <section aria-label="Per serve" className="bg-terracotta-dark px-5 py-5 text-cream sm:px-8">
-          <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-xs font-bold tracking-wide sm:text-sm">
-            {PUNCH.map((item, index) => (
-              <li key={item} className="flex items-center gap-3">
-                <span>{item}</span>
-                {index < PUNCH.length - 1 && (
-                  <span aria-hidden className="text-cream/40">
-                    ·
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {children}
 
         <section className="bg-cream-deep px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -251,42 +267,39 @@ export default function StoreSections({
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {HOW_TO.steps.map((step) => {
                 const Icon = STEP_ICONS[step.id];
+                const photo = STEP_PHOTOS[step.id];
                 return (
                   <article
                     key={step.id}
-                    className="rounded-3xl border border-brown/15 bg-cream-card p-6"
+                    className="overflow-hidden rounded-3xl border border-brown/15 bg-cream-card"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta font-display text-xl font-semibold text-cream">
-                        {step.step}
-                      </span>
-                      <Icon className="h-7 w-7 text-terracotta" strokeWidth={1.75} />
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={2304}
+                      height={1728}
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="aspect-[4/3] h-auto w-full object-cover"
+                    />
+                    <div className="p-6">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-terracotta font-display text-xl font-semibold text-cream">
+                          {step.step}
+                        </span>
+                        <Icon className="h-7 w-7 text-terracotta" strokeWidth={1.75} />
+                      </div>
+                      <h3 className="mt-4 font-display text-2xl font-semibold text-terracotta-dark">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                        <RichText text={step.body} />
+                      </p>
                     </div>
-                    <h3 className="mt-4 font-display text-2xl font-semibold text-terracotta-dark">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/75">
-                      <RichText text={step.body} />
-                    </p>
                   </article>
                 );
               })}
             </div>
             <p className="mt-6 text-center text-sm text-ink/60">{HOW_TO.foot}</p>
-          </div>
-        </section>
-
-        <section className="bg-cream-deep px-5 py-16 sm:px-8 sm:py-20">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-terracotta-dark sm:text-5xl">
-              Why this serve
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-ink/70">
-              Café flavour, built as a formulated supplementary sports food for people who train.
-            </p>
-            <div className="mt-8">
-              <Accordion items={STORY.map((item) => ({ id: item.id, title: item.title, body: item.body }))} />
-            </div>
           </div>
         </section>
 
@@ -353,7 +366,7 @@ export default function StoreSections({
 
         <section id="ingredients" className="section-anchor bg-cream-deep px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-6xl">
-            <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
                 <h2 className="font-display text-4xl font-semibold tracking-tight text-terracotta-dark sm:text-5xl">
                   {INGREDIENTS.heading}
@@ -362,13 +375,14 @@ export default function StoreSections({
                   {INGREDIENTS.intro}
                 </p>
               </div>
-              <Image
-                src="/images/bf-ing.png"
-                alt="Fruit, greens and powders used around the Black Forest blend. Ingredient weights are in the lists."
-                width={1024}
-                height={1024}
-                className="mx-auto h-auto w-full max-w-md"
-              />
+              <div className="flex min-h-[220px] items-center justify-center rounded-3xl border-2 border-dashed border-brown/30 bg-cream-card px-6 py-10 text-center">
+                <p className="text-sm font-semibold text-terracotta-dark">
+                  Placeholder · ingredient photo
+                  <span className="mt-2 block text-xs font-normal leading-relaxed text-ink/60">
+                    Creative’s ingredient shot will replace this. Weights below are the serve.
+                  </span>
+                </p>
+              </div>
             </div>
 
             <div className="mt-10 grid gap-4 lg:grid-cols-2">
@@ -415,6 +429,20 @@ export default function StoreSections({
           </div>
         </section>
 
+        <section className="bg-cream-deep px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="font-display text-4xl font-semibold tracking-tight text-terracotta-dark sm:text-5xl">
+              Why this serve
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-ink/70">
+              Café flavour, built as a formulated supplementary sports food for people who train.
+            </p>
+            <div className="mt-8">
+              <Accordion items={STORY.map((item) => ({ id: item.id, title: item.title, body: item.body }))} />
+            </div>
+          </div>
+        </section>
+
         <section className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-4xl font-semibold tracking-tight text-terracotta-dark sm:text-5xl">
@@ -451,7 +479,6 @@ export default function StoreSections({
           </div>
         </section>
 
-        {children}
       </main>
 
       <footer className="bg-terracotta-dark px-5 pb-28 pt-10 text-cream sm:px-8">

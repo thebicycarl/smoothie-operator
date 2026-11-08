@@ -1,6 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import Image from "next/image";
 import { useFormState, useFormStatus } from "react-dom";
 import { submitOrder, type OrderState } from "@/app/actions";
 import { useStackConfigContext } from "@/components/StackConfigProvider";
@@ -43,8 +44,8 @@ export default function StoreOrder() {
   )?.label;
 
   return (
-    <section id="order" className="section-anchor px-5 py-16 sm:px-8 sm:py-20">
-      <div className="mx-auto max-w-5xl">
+    <section id="order" className="section-anchor scroll-mt-28 px-5 pb-12 pt-2 sm:px-8 sm:pb-16">
+      <div className="mx-auto max-w-6xl">
         <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
           Order
         </p>
@@ -53,7 +54,16 @@ export default function StoreOrder() {
         </h2>
         <p className="mt-3 text-base text-ink/70">{ORDER_COPY.sub}</p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(180px,240px)_1fr]">
+          <Image
+            src="/images/pouch-pair.jpg"
+            alt="Two separate black stand-up pouches, one taller behind the other, wrapped with a sage band, Black Forest Powerhouse label and QR order label on the front pouch"
+            width={1536}
+            height={1536}
+            sizes="(min-width: 1024px) 240px, 220px"
+            className="mx-auto w-full max-w-[220px] rounded-3xl border border-brown/15 bg-cream-card object-cover lg:max-w-none"
+          />
+          <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
             <div className="rounded-3xl border border-brown/15 bg-cream-card p-5 sm:p-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
@@ -123,7 +133,7 @@ export default function StoreOrder() {
                   {ORDER_COPY.collagen}
                 </span>
                 <span className="mt-1 block text-sm leading-relaxed text-ink/70">
-                  Optional. Added to the powder pouch of each serve. Collagen is
+                  Optional. Added to the dry powders and seeds pouch of each serve. Collagen is
                   not a complete protein and is not in the nutrition panel.
                 </span>
               </span>
@@ -284,6 +294,7 @@ export default function StoreOrder() {
                 <p className="text-xs leading-relaxed text-ink/55">{ORDER_COPY.legal}</p>
               </form>
             )}
+          </div>
           </div>
         </div>
 

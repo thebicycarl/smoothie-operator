@@ -8,7 +8,6 @@ import { formatAud, packServesLabel } from "@/lib/order";
 export default function StoreStickyBar() {
   const { quote } = useStackConfigContext();
   const [atOrder, setAtOrder] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const order = document.getElementById("order");
@@ -16,20 +15,13 @@ export default function StoreStickyBar() {
 
     const observer = new IntersectionObserver(
       ([entry]) => setAtOrder(entry.isIntersecting),
-      { rootMargin: "-15% 0px -25% 0px", threshold: 0 }
+      { rootMargin: "-10% 0px -40% 0px", threshold: 0 }
     );
     observer.observe(order);
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 560);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  if (!scrolled || atOrder) return null;
+  if (atOrder) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brown/15 bg-cream/95 backdrop-blur">
