@@ -1,6 +1,6 @@
 # Smoothie Operator
 
-A mobile-first storefront for the Smoothie Operator pilot. One flavour is on sale — Black Forest Powerhouse — on the Athlete stack, with an optional collagen add-on, sold in packs of 6 serves ($8.90/serve, $53.40/pack). Built with Next.js (App Router), TypeScript and Tailwind CSS.
+A mobile-first storefront for the Smoothie Operator pilot. One flavour is on sale — Black Forest Powerhouse — on the Athlete stack, with an optional collagen add-on, sold in packs of 6 serves ($8.90/serve, $53.40/pack). Built with Next.js (App Router), TypeScript and Tailwind CSS. An alternate single-page draft lives at `/store`.
 
 Live at [smoothieoperator.com.au](https://smoothieoperator.com.au).
 
@@ -22,6 +22,8 @@ Copy `.env.local.example` to `.env.local` and configure the Google Sheets webhoo
 Name | Email | Address | Suburb | Flavour | Stack | Chocolate WPI (g) | Creatine (g) | Collagen | Packs (×6) | Serves | Price per serve | Subtotal | Shipping | Shipping rule | Order total | Repeat order
 
 Shipping is $14.50 flat, free when the serve subtotal reaches $100 (2 packs / 12 serves at $8.90 is $106.80), and free when the suburb or address includes Toowoomba (earlybird). One pack is $53.40 before shipping.
+
+Flavour votes from `/store` use the same webhook with `{ "action": "vote", "flavourId" }`. They are not live until `Code.gs` is pasted over the existing script and redeployed (Deploy → Manage deployments → Edit → New version, Execute as me, Anyone). The first accepted vote creates a `Votes` tab: Timestamp, Flavour id, Flavour name. Orders stay on the active sheet. No new environment variable. Until that redeploy, the page tells the voter the vote was not saved.
 
 ## Deployment (Vercel)
 

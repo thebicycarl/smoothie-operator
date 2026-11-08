@@ -325,6 +325,12 @@ export default function SignUpFooter() {
             © 2026 SMOOTHIE OPERATOR
           </span>
           <a
+            href="/store"
+            className="text-xs font-semibold text-amber transition duration-300 ease-in-out hover:text-cream"
+          >
+            Alternate storefront
+          </a>
+          <a
             href="#"
             className="text-xs text-cream/70 transition duration-300 ease-in-out hover:text-cream"
           >
